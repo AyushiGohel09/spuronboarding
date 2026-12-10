@@ -4,11 +4,12 @@ import { connectionOptions } from './connection-options'
 
 function Header() {
   return (
-    <header className="topbar flex items-center justify-between gap-4 border-b border-line bg-white">
+    <header className="topbar items-center border-b border-line bg-white">
       <div className="flex shrink-0 items-center gap-2 text-base font-semibold">
         <img src={spurLogo} width="24" height="24" alt="" />
         <span>Spur</span>
       </div>
+      <StepIndicator current={2} total={3} />
       <div className="workspace flex min-w-0 items-center gap-2.5">
         <span className="avatar grid size-8 shrink-0 place-items-center rounded-full bg-brand font-medium text-white" aria-hidden="true">A</span>
         <div className="min-w-0">
@@ -120,7 +121,6 @@ export default function App() {
     <>
       <Header />
       <main className="onboarding mx-auto">
-        <StepIndicator current={2} total={3} />
         <div className="intro text-center">
           <h1>Let's connect your WhatsApp</h1>
           <p className="mx-auto text-muted">Choose how you currently use WhatsApp. We'll guide you through the easiest way to connect.</p>

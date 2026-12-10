@@ -29,8 +29,16 @@
 }
 
 .topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px;
   min-height: 57px;
-  padding: 0 28px;
+  padding: 8px 28px;
+}
+
+.workspace {
+  justify-self: end;
+  max-width: 100%;
 }
 
 .avatar {
@@ -51,7 +59,7 @@
 
 .onboarding {
   width: min(976px, calc(100% - 48px));
-  padding: 56px 0 60px;
+  padding: 20px 0 32px;
 }
 
 .step-indicator {
@@ -73,10 +81,6 @@
   background: var(--color-brand);
 }
 
-.intro {
-  margin-top: 33px;
-}
-
 .intro h1 {
   font-size: 36px;
   font-weight: 700;
@@ -86,7 +90,7 @@
 
 .intro p {
   max-width: 550px;
-  margin-top: 16px;
+  margin-top: 8px;
   font-size: 14.6px;
   line-height: 20px;
 }
@@ -94,7 +98,7 @@
 .credit-callout {
   width: min(100%, 448px);
   min-height: 84px;
-  margin-top: 31px;
+  margin-top: 16px;
   padding: 12px 16px;
   box-shadow: 0 1px 2px rgb(15 23 42 / 6%);
 }
@@ -122,13 +126,13 @@
 }
 
 .connection-options {
-  margin-top: 32px;
+  margin-top: 16px;
 }
 
 .connection-card {
   isolation: isolate;
-  min-height: 334px;
-  padding: 16px 24px 30px;
+  min-height: 310px;
+  padding: 12px 24px;
   border-color: var(--color-line);
   background-color: #fff;
   background-image: linear-gradient(180deg, #d8e7fd 0%, #e9f2fe 30%, #fff 60%);
@@ -224,12 +228,12 @@
 
 .help-banner {
   display: flex;
-  min-height: 76px;
+  min-height: 64px;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 48px;
-  padding: 16px 24px 16px 32px;
+  margin-top: 18px;
+  padding: 12px 24px 12px 32px;
   background: #eef3fa;
 }
 
@@ -258,7 +262,7 @@
 }
 
 .continue-actions {
-  margin-top: 52px;
+  margin-top: 18px;
 }
 
 .primary-button {
@@ -322,11 +326,7 @@
 
   .onboarding {
     width: min(448px, calc(100% - 32px));
-    padding-block: 36px 40px;
-  }
-
-  .intro {
-    margin-top: 24px;
+    padding-block: 24px 32px;
   }
 
   .intro h1 {
@@ -336,16 +336,16 @@
   }
 
   .intro p {
-    margin-top: 12px;
+    margin-top: 8px;
   }
 
   .credit-callout {
-    margin-top: 24px;
+    margin-top: 16px;
   }
 
   .connection-options {
     gap: 16px;
-    margin-top: 24px;
+    margin-top: 16px;
   }
 
   .connection-card {
@@ -380,6 +380,20 @@
 
   .continue-actions {
     margin-top: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 8px;
+    padding-block: 10px;
+  }
+
+  .topbar .step-indicator {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
   }
 }
 
